@@ -1,20 +1,51 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Eko Pearl Hotel Website
 
-# Run and deploy your AI Studio app
+A modern, elegant 3-star hotel website design for Eko Pearl Hotel in Lagos, Nigeria. Built with React, Tailwind CSS, and Google Gemini AI.
 
-This contains everything you need to run your app locally.
+## 🚀 Getting Started
 
-View your app in AI Studio: https://ai.studio/apps/drive/17fmVTT8r54DVyrQFKc2tZ4jsW70fDxje
+### Prerequisites
 
-## Run Locally
+- Node.js (v18 or higher)
+- npm
 
-**Prerequisites:**  Node.js
+### Installation
 
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/yourusername/eko-pearl-hotel.git
+    cd eko-pearl-hotel
+    ```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+
+3.  Create a `.env` file in the root directory and add your Google Gemini API key:
+    ```
+    VITE_GEMINI_API_KEY=your_api_key_here
+    ```
+    *(Note: You may need to update `services/gemini.ts` to use `import.meta.env.VITE_GEMINI_API_KEY` instead of `process.env.API_KEY` if running locally with Vite)*
+
+4.  Start the development server:
+    ```bash
+    npm run dev
+    ```
+
+## 📦 Deployment to GitHub Pages
+
+1.  Open `vite.config.ts` and update the `base` property to match your repository name:
+    ```typescript
+    export default defineConfig({
+      // ...
+      base: '/your-repo-name/', 
+    });
+    ```
+
+2.  Run the deploy script:
+    ```bash
+    npm run deploy
+    ```
+
+This will build the project and push the `dist` folder to the `gh-pages` branch of your repository.
